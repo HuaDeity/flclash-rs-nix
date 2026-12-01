@@ -1,5 +1,63 @@
 {
   "nodes": {
+    "concord": {
+      "inputs": {
+        "concord-src": [
+          "concord-src"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796024457,
+        "narHash": "sha256-1YWqTJumX6RyDTz3ipQbq458N83FcgM5Uf3zr5Xt5SM=",
+        "owner": "HuaDeity",
+        "repo": "concord-nix",
+        "rev": "cd80236a4e55f7dba2a56546fb88f28f78f42cc0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "HuaDeity",
+        "repo": "concord-nix",
+        "rev": "cd80236a4e55f7dba2a56546fb88f28f78f42cc0",
+        "type": "github"
+      }
+    },
+    "concord-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795603222,
+        "narHash": "sha256-6SC++AtfHadiaODqIsjq7v1+Xa+xXrQvosYhSYUka7A=",
+        "owner": "concord-net",
+        "repo": "concord",
+        "rev": "4d5893409d1aff1b7e068510190080052398dac1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "concord-net",
+        "repo": "concord",
+        "rev": "4d5893409d1aff1b7e068510190080052398dac1",
+        "type": "github"
+      }
+    },
+    "flclash-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795606546,
+        "narHash": "sha256-KG46gA7dTetsOAF44j7ZwtK4Q8ZLwPpKtSX6V1/lhb0=",
+        "owner": "concord-net",
+        "repo": "FlClash",
+        "rev": "56a9cf9f9c3aec4bde3a5b50213233904930fed2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "concord-net",
+        "repo": "FlClash",
+        "rev": "56a9cf9f9c3aec4bde3a5b50213233904930fed2",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795911899,
@@ -16,9 +74,30 @@
         "type": "github"
       }
     },
+    "prism-ui-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795599159,
+        "narHash": "sha256-RbEjDlQ8drkh57dJWLV2mwKjSFrGbqFKU58keo3nTsY=",
+        "owner": "chen08209",
+        "repo": "prism_ui",
+        "rev": "cae9a43572bddb9b20b9350ef7fde3f434a758c7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "chen08209",
+        "repo": "prism_ui",
+        "rev": "cae9a43572bddb9b20b9350ef7fde3f434a758c7",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "concord": "concord",
+        "concord-src": "concord-src",
+        "flclash-src": "flclash-src",
+        "nixpkgs": "nixpkgs",
+        "prism-ui-src": "prism-ui-src"
       }
     }
   },

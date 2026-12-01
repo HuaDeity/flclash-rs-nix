@@ -1,55 +1,49 @@
 {
-  description = "FlClash RS desktop app with the Concord core";
+  description = "FlClash RS desktop app built from source with the Concord core";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-  outputs = { nixpkgs, ... }:
-    let
-      release = "v0.9.5-rs.2%2B1";
-      version = "0.9.5-rs.2.1";
-      builds = {
-        x86_64-linux = {
-          arch = "amd64";
-          hash = "sha256-og7RHF/s0r8Wzr41t71PGC+9wRpze4xW5V+WxyeW1sI=";
-        };
-        aarch64-linux = {
-          arch = "arm64";
-          hash = "sha256-63udHBr/nFYNLvvyh8glOkx/25tirl/shMb/TYxP1J4=";
-        };
-      };
-    in {
-      packages = builtins.mapAttrs (system: build:
+    flclash-src = {
+      url = "github:concord-net/FlClash/56a9cf9f9c3aec4bde3a5b50213233904930fed2";
+      flake = false;
+    };
+
+    prism-ui-src = {
+      url = "github:chen08209/prism_ui/cae9a43572bddb9b20b9350ef7fde3f434a758c7";
+      flake = false;
+    };
+
+    concord-src = {
+      url = "github:concord-net/concord/4d5893409d1aff1b7e068510190080052398dac1";
+      flake = false;
+    };
+
+    concord = {
+      url = "github:HuaDeity/concord-nix/cd80236a4e55f7dba2a56546fb88f28f78f42cc0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.concord-src.follows = "concord-src";
+    };
+  };
+
+  outputs =
+    { nixpkgs, flclash-src, prism-ui-src, concord, ... }:
+    {
+      packages = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
-          desktopItem = pkgs.makeDesktopItem {
-            name = "flclash-rs";
-            desktopName = "FlClash RS";
-            exec = "flclash-rs";
-            icon = "network-proxy";
-            categories = [ "Network" ];
-          };
-          flclash-rs = pkgs.appimageTools.wrapType2 {
-            pname = "flclash-rs";
-            inherit version;
-            src = pkgs.fetchurl {
-              url = "https://github.com/concord-net/FlClash/releases/download/${release}/FlClash-${version}-linux-${build.arch}.AppImage";
-              inherit (build) hash;
-            };
-            extraPkgs = p: [ p.libayatana-appindicator ];
-            extraInstallCommands = ''
-              mkdir -p "$out/share/applications"
-              ln -s ${desktopItem}/share/applications/flclash-rs.desktop "$out/share/applications/"
-            '';
-            meta = {
-              description = "FlClash desktop proxy client with the Concord core";
-              homepage = "https://github.com/concord-net/FlClash";
-              mainProgram = "flclash-rs";
-              platforms = builtins.attrNames builds;
+          flclash-rs = pkgs.callPackage ./package.nix {
+            src = flclash-src;
+            prismUiSrc = prism-ui-src;
+            concordCore = concord.packages.${system}.concord;
+            rustPlatform = pkgs.makeRustPlatform {
+              inherit (pkgs.rustPackages_1_100) cargo rustc;
             };
           };
-        in {
+        in
+        {
           inherit flclash-rs;
           default = flclash-rs;
-        }) builds;
+        });
     };
 }
